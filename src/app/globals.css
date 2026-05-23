@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
+/* ── Fonts loaded via <link> in layout.tsx ──────────────────────────────── */
+
+/* ── BreatheScore Design Tokens ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0f1e;
+  --foreground: #f8fafc;
+
+  /* BreatheScore palette */
+  --bs-bg:          #050505;
+  --bs-surface:     rgba(255,255,255,0.04);
+  --bs-border:      rgba(255,255,255,0.08);
+  --bs-accent:      #00ffcc;
+  --bs-accent-dim:  #00ffcc33;
+  --bs-text:        #ffffff;
+  --bs-muted:       #64748b;
+  --bs-secondary:   #94a3b8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background: var(--bs-bg);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* landing page needs scroll; map page sets overflow:hidden on its <main> */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+
+/* Telemetry ticker — horizontal marquee */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Mobile orb breathe */
+@keyframes breathe {
+  0%, 100% { transform: scale(1);   opacity: 0.8; }
+  50%       { transform: scale(1.08); opacity: 1; }
+}
+
+/* Vertical scanline sweep */
+@keyframes scanline {
+  0%   { top: -4px; }
+  100% { top: 100%; }
+}
+
+/* Gentle float for hero elements */
+@keyframes float-up {
+  0%   { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+/* Status pulse dot */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #00ffcc55; }
+  50%       { box-shadow: 0 0 0 6px #00ffcc00; }
+}
+
+/* Neon border shimmer */
+@keyframes neon-shimmer {
+  0%, 100% { border-color: #00ffcc22; }
+  50%       { border-color: #00ffcc55; }
+}
+
+/* ── Utility classes ─────────────────────────────────────────────────────── */
+
+/* Glass panel */
+.bs-glass {
+  background: var(--bs-surface);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--bs-border);
+}
+
+/* Neon glow text */
+.bs-neon-text {
+  color: var(--bs-accent);
+  text-shadow: 0 0 18px #00ffcc88;
+}
+
+/* Neon glow box */
+.bs-neon-box {
+  box-shadow: 0 0 0 1px #00ffcc22, 0 0 24px #00ffcc18, inset 0 0 20px #00ffcc08;
+}
+
+/* Ticker wrapper */
+.bs-ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+/* Scanline layer */
+.bs-scanline::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00ffcc22, transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Status dot */
+.bs-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bs-accent);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* Card neon left border */
+.bs-card-accent {
+  border-left: 2px solid var(--bs-accent);
+}
+
+/* ── MapLibre Popup — Price cards ───────────────────────────────────────── */
+.price-popup .maplibregl-popup-content {
+  background: transparent;
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+
+.price-popup .maplibregl-popup-tip {
+  border-top-color: #0f172a;
+}
+
+/* Legacy BreatheMap popup */
+.breathe-popup .maplibregl-popup-content {
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  padding: 12px;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 99px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }
